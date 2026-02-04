@@ -1,0 +1,26 @@
+build:frontend:
+  stage: build
+  environment:
+    name: production
+  image:
+    name: node:24-alpine
+  variables:
+    FRONTEND_PATH: frontend
+    NODE_ENV: "production"
+    HUSKY: 0
+  rules:
+    - if: $ENVIRONMENT != "development"
+      when: manual
+    - when: on_success
+  script: |
+    cd ${FRONTEND_PATH}
+    npm ci --cache .npm --prefer-offline --include=dev --no-audit --no-fund
+    npm run test
+    npm run build
+  before_script:
+    - echo "Frontend build..."
+
+  artifacts:
+    paths:
+      - ${FRONTEND_PATH}/build
+    expire_in: 24 hours

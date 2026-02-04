@@ -1,0 +1,6 @@
+include:
+  # Сборка клиентской части, если существует
+  - local: 'frontend/.d-element.build.yml'
+    rules:
+      - exists:
+          - 'frontend/.d-element.build.yml'

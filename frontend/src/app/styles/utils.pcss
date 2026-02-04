@@ -1,0 +1,78 @@
+.isNotSelectable {
+  user-select: none;
+}
+
+.isTextOverflow {
+  @mixin textOverflow;
+
+  &[title] {
+    cursor: help;
+  }
+}
+
+/* stylelint-disable declaration-no-important */
+.isHiddenMobile {
+  @media (--mobile) {
+    display: none !important;
+  }
+}
+
+.isVisibleMobile {
+  @media (--mobileAbove) {
+    display: none !important;
+  }
+}
+
+.isVisibleDesktop {
+  @media (--tablet) {
+    display: none !important;
+  }
+}
+
+.isVisibleTablet {
+  @media (--tabletAbove) {
+    display: none !important;
+  }
+}
+/* stylelint-enable declaration-no-important */
+
+.isResetUl,
+.isResetOl,
+.isResetList {
+  @mixin resetList;
+}
+
+.isResetLink {
+  @mixin resetLink;
+}
+
+.isResetButton,
+.isResetBtn {
+  @mixin resetBtn;
+}
+
+.isLineClamp1 {
+  @mixin lineClamp 1;
+}
+
+.isLineClamp2 {
+  @mixin lineClamp 2;
+}
+
+.isLineClamp3 {
+  @mixin lineClamp 3;
+}
+
+.isVisuallyHidden {
+  @mixin visuallyHidden;
+}
+
+.clearfix,
+.cf {
+  &::after,
+  &::before {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}

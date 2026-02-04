@@ -1,0 +1,8 @@
+{
+  "./src/**/*.{js,jsx,ts,tsx,mjs,cjs}": [
+    "eslint --quiet --fix"
+  ],
+  "./src/**/*.pcss": [
+    "stylelint --quiet --fix"
+  ]
+}

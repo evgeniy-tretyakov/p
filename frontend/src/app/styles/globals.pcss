@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-sizing: border-box;
+
+  @supports (-webkit-touch-callout: none) {
+    -webkit-touch-callout: none;
+  }
+
+  &::before,
+  &::after {
+    box-sizing: inherit;
+  }
+}
+
+::selection {
+  background-color: var(--colorBlack);
+  color: var(--colorWhite);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  height: 100%;
+  max-height: 100%;
+  font: var(--baseFontWeight) var(--baseFontSize)/var(--baseLineHeight) var(--baseFontFamily);
+  overflow: hidden;
+
+  @supports (text-size-adjust: none) {
+    text-size-adjust: none;
+  }
+
+  &.isDomReady {
+    &::after {
+      @mixin hide;
+    }
+  }
+
+  &:not(.isDomReady) {
+    cursor: wait;
+
+    a,
+    input {
+      pointer-events: none;
+    }
+  }
+}
+
+body {
+  max-height: 100%;
+  min-height: 100%;
+  height: 100%;
+  color: var(--colorBlack);
+  background-color: var(--colorWhite);
+  overflow: hidden;
+  font-size: 2rem;
+  width: 100%;
+  min-width: var(--siteMinWidth);
+  display: flex;
+}
+
+svg {
+  display: block;
+  fill: currentColor;
+}
+
+/* stylelint-disable declaration-no-important */
+input {
+  box-shadow: none;
+  filter: none;
+
+  @supports(-ms-ime-align: auto) {
+    &::-ms-clear,
+    &::-ms-reveal {
+      display: none;
+    }
+  }
+
+  &[type="search"] {
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration,
+    &::-webkit-search-results-button,
+    &::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+    }
+  }
+
+  &:-webkit-autofill {
+    -webkit-box-shadow: none;
+  }
+
+  &::-webkit-auto-fill-button,
+  &::-webkit-caps-lock-indicator,
+  &::-webkit-credentials-auto-fill-button {
+    display: none;
+  }
+
+  &::-webkit-contacts-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+  }
+}
+/* stylelint-enable declaration-no-important */
+
+select,
+input,
+button,
+textarea,
+optgroup {
+  appearance: none;
+  border-radius: 0;
+  font-family: inherit;
+  box-shadow: none;
+  line-height: inherit;
+}
+
+textarea {
+  resize: none;
+}
+
+ol,
+ul {
+  @mixin resetList;
+
+  li {
+    overflow: hidden;
+  }
+}
+
+a {
+  text-decoration: none;
+  outline: none;
+  @mixin transition;
+}
+
+img,
+iframe,
+video,
+object {
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: 50% 50%;
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Digital Element Boilerplate",
+  "short_name": "Digital Element Boilerplate",
+  "theme_color": "#1c6cd5",
+  "background_color": "#fff",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/"
+}

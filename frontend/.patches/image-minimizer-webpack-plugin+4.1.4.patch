@@ -1,0 +1,21 @@
+diff --git a/node_modules/image-minimizer-webpack-plugin/dist/loader.js b/node_modules/image-minimizer-webpack-plugin/dist/loader.js
+index 6f838e9..18f17b5 100644
+--- a/node_modules/image-minimizer-webpack-plugin/dist/loader.js
++++ b/node_modules/image-minimizer-webpack-plugin/dist/loader.js
+@@ -8,6 +8,7 @@ const {
+   WINDOWS_PATH_REGEX
+ } = require("./utils.js");
+ const worker = require("./worker");
++const fg = require("fast-glob");
+ 
+ /** @typedef {import("schema-utils/declarations/validate").Schema} Schema */
+ /** @typedef {import("webpack").Compilation} Compilation */
+@@ -147,7 +148,7 @@ async function loader(content) {
+       }
+     }
+   }
+-  const filename = ABSOLUTE_URL_REGEX.test(this.resourcePath) && !WINDOWS_PATH_REGEX.test(this.resourcePath) ? this.resourcePath : path.relative(this.rootContext, this.resourcePath);
++  const filename = fg.convertPathToPattern(ABSOLUTE_URL_REGEX.test(this.resourcePath) && !WINDOWS_PATH_REGEX.test(this.resourcePath) ? this.resourcePath : path.relative(this.rootContext, this.resourcePath));
+   const minifyOptions = /** @type {import("./index").InternalWorkerOptions<T>} */{
+     input: content,
+     filename,

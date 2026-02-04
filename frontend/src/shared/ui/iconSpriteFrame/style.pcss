@@ -1,0 +1,21 @@
+.iconSpriteFrame {
+  width: 100%;
+  background: var(--colorAthensGray);
+  padding: 1rem;
+
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 500px;
+    border: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: inherit;
+    @mixin customScrollbar;
+  }
+
+  .spriteItemName {
+    display: none;
+  }
+}

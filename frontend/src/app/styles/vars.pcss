@@ -1,0 +1,37 @@
+:root {
+  /* Базовые настройки шрифта */
+  --baseFontSize: 8px; /* 1rem */
+  --baseFontFamily: "Arial", sans-serif;
+  --baseLineHeight: 1.5;
+  --baseFontWeight: normal;
+
+  /* Базовые настройки сетки */
+  --siteMaxWidth: 1920px;
+  --siteMinWidth: 360px;
+  --gridWidth: 1280px;
+  --gridPadding: 30px;
+  --gridGutter: 20px;
+
+  /* Скроллбар */
+  --scrollBarWidth: 17px;
+  --scrollBarCustomThumbColor: var(--colorWhite);
+  --scrollBarCustomTrackColor: var(--colorBlack);
+  --defaultScrollBarCustomWidth: 1rem;
+  --scrollBarCustomThumbBorderRadius: 0;
+  --scrollBarCustomTrackBorderRadius: 0;
+
+  /* Вычисление 1vh */
+  --vh: 1vh;
+
+  /* Базовые настройки для полей */
+  --inputHeight: 50px;
+  --inputFontSize: 100%;
+  --inputPadding: 0 20px;
+
+  /* Базовые часто используемые переменные */
+  --headerHeight: 113px;
+
+  &.isMobileDevice {
+    --scrollBarWidth: 0;
+  }
+}

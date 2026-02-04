@@ -1,0 +1,277 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Документация API на основе данных MSW",
+    "description": "",
+    "version": "1.0.0",
+    "summary": "API Документация",
+    "termsOfService": "",
+    "contact": {
+      "name": "Support",
+      "url": "",
+      "email": ""
+    },
+    "license": {
+      "name": "MIT",
+      "url": ""
+    }
+  },
+  "servers": [],
+  "paths": {
+    "/api/v1/testPage": {
+      "get": {
+        "description": "Получение данных для...",
+        "tags": [
+          "Группа методов 1"
+        ],
+        "summary": "GET /api/v1/testPage",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "access-control-allow-headers",
+            "schema": {
+              "type": "string"
+            },
+            "example": "*"
+          },
+          {
+            "in": "header",
+            "name": "access-control-allow-methods",
+            "schema": {
+              "type": "string"
+            },
+            "example": "*"
+          },
+          {
+            "in": "header",
+            "name": "access-control-allow-origin",
+            "schema": {
+              "type": "string"
+            },
+            "example": "*"
+          },
+          {
+            "in": "header",
+            "name": "content-length",
+            "schema": {
+              "type": "string"
+            },
+            "example": "61"
+          },
+          {
+            "in": "header",
+            "name": "content-type",
+            "schema": {
+              "type": "string"
+            },
+            "example": "application/json"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": true,
+                  "data": [
+                    {
+                      "id": "1",
+                      "name": "One"
+                    },
+                    {
+                      "id": "2",
+                      "name": "Two"
+                    }
+                  ]
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "isSuccess": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "errors": [
+                    "Ошибка доступа!"
+                  ]
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "isSuccess": {
+                      "type": "boolean"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/testPage/:id/": {
+      "post": {
+        "description": "Получение данных для...",
+        "tags": [
+          "Группа методов 1"
+        ],
+        "summary": "POST /api/v1/testPage/:id/",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "string"
+            },
+            "example": "{id}"
+          },
+          {
+            "in": "header",
+            "name": "access-control-allow-headers",
+            "schema": {
+              "type": "string"
+            },
+            "example": "*"
+          },
+          {
+            "in": "header",
+            "name": "access-control-allow-methods",
+            "schema": {
+              "type": "string"
+            },
+            "example": "*"
+          },
+          {
+            "in": "header",
+            "name": "access-control-allow-origin",
+            "schema": {
+              "type": "string"
+            },
+            "example": "*"
+          },
+          {
+            "in": "header",
+            "name": "content-type",
+            "schema": {
+              "type": "string"
+            },
+            "example": "text/html"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "text/html": {
+                "example": "<b>HTML String</b>",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "text/html": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SuccessIndicator": {
+        "type": "boolean"
+      },
+      "Modals": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "header": {
+              "type": "string"
+            },
+            "content": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Errors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "SuccessResponse": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "$ref": "#/components/schemas/SuccessIndicator"
+          },
+          "modals": {
+            "$ref": "#/components/schemas/Modals"
+          },
+          "data": {
+            "type": "object"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "$ref": "#/components/schemas/SuccessIndicator"
+          },
+          "errors": {
+            "$ref": "#/components/schemas/Errors"
+          }
+        }
+      }
+    }
+  },
+  "security": []
+}

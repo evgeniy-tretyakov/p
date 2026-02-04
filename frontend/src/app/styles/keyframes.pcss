@@ -1,0 +1,193 @@
+@keyframes throwOutDown {
+  to {
+    transform: translate3d(0, 50%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes throwOutUp {
+  to {
+    transform: translate3d(0, -50%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes slideOutUp {
+  to {
+    transform: translate3d(0, -30px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes slideOutDown {
+  to {
+    transform: translate3d(0, 30px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translate3d(0, -30px, 0);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translate3d(0, 50px, 0);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes showModal {
+  0% {
+    opacity: 0;
+    transform: scale(0) translateZ(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+  }
+}
+
+
+@keyframes hideModal {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(.5) translateZ(0);
+  }
+}
+
+
+@keyframes wobbleRight {
+  0% {
+    transform: translateX(0) translateZ(0);
+  }
+
+  50% {
+    transform: translateX(33%) translateZ(0);
+  }
+
+  100% {
+    transform: translateX(0) translateZ(0);
+  }
+}
+
+@keyframes wobbleLeft {
+  0% {
+    transform: translateX(0) translateZ(0);
+  }
+
+  50% {
+    transform: translateX(-33%) translateZ(0);
+  }
+
+  100% {
+    transform: translateX(0) translateZ(0);
+  }
+}
+
+@keyframes showContent {
+  0% {
+    transform: scaleY(0) translateZ(0);
+    opacity: 0;
+  }
+
+  80% {
+    opacity: .1;
+  }
+
+  100% {
+    transform: scaleY(1) translateZ(0);
+    opacity: 1;
+  }
+}
+
+@keyframes hideContent {
+  0% {
+    transform: scaleY(1) translateZ(0);
+    opacity: 1;
+  }
+
+  20% {
+    opacity: .2;
+  }
+
+  100% {
+    transform: scaleY(0) translateZ(0);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeUut {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  50%,
+  100% {
+    transform: scale(1) translateZ(0);
+  }
+
+  25%,
+  75% {
+    transform: scale(1.1) translateZ(0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  50%,
+  100% {
+    transform: translateX(0) translateZ(0);
+  }
+
+  25% {
+    transform: translateX(-5px) translateZ(0);
+  }
+
+  75% {
+    transform: translateX(5px) translateZ(0);
+  }
+}
+
