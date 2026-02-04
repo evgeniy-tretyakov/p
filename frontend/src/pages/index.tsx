@@ -6,7 +6,7 @@ const title = "Список страниц вёрстки";
 const links = [
   {
     label: "Главная страница",
-    href: "index",
+    href: "main",
   },
   {
     label: "Типографика",

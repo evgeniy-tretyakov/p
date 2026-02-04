@@ -1,0 +1,1 @@
+export { AppWidgetModel } from "./model";

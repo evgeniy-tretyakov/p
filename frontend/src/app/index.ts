@@ -6,15 +6,16 @@ import {
 
 // load mocks, icons, styles
 import { getMocks } from "#shared/api";
-// eslint-disable-next-line import/order
+ 
+import { FormSendHandler } from "#shared/lib";
+import { AppWidgetModel } from "#widgets/appWidget";
+import { HeaderModel } from "#widgets/header";
+import { ReactWidgetModel } from "#widgets/reactWidget";
 import { getIcons } from "./icons";
-// eslint-disable-next-line import/order
+ 
 import { getStyles } from "./styles";
 
 // load models and custom plugins
-import { FormSendHandler } from "#shared/lib";
-import { HeaderModel } from "#widgets/header";
-import { ReactWidgetModel } from "#widgets/reactWidget";
 
 // turn on plugins and models
 const plugins = {
@@ -31,6 +32,7 @@ const plugins = {
   FormSendHandler,
   AdaptiveTable,
   ReactWidgetModel,
+  AppWidgetModel,
   IconSprite: () => new IconSprite({
     /**
      * SVG Sprite revision timeStamp.

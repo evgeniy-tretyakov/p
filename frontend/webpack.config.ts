@@ -389,10 +389,19 @@ const config = async (env: Record<string, any>, argv: Record<string, any>): Prom
       clean: isProduction,
       charset: true,
       crossOriginLoading: "anonymous" as const,
-      chunkFilename: (data: PathData) => getOutputAssetsFn(isProduction).getChunksName(data),
+
+      chunkFilename: isProduction
+        ? "scripts/[name].[contenthash:8].js"
+        : "scripts/[name].js",
+
+      filename: isProduction
+        ? "scripts/[name].[contenthash:8].js"
+        : "scripts/[name].js",
+
       path: BOILERPLATE_WEBPACK_OUTPUT,
-      filename: (data: PathData) => getOutputAssetsFn(isProduction).getBundlesName(data),
-      assetModuleFilename: (data: PathData) => getOutputAssetsFn(isProduction).getAssetsName(data),
+      assetModuleFilename: "assets/[name][ext]",
+
+      publicPath: isProduction ? "/frontend/build/" : "/",
     },
     mode: argv.mode,
     entry: BOILERPLATE_WEBPACK_ENTRY_POINTS,
